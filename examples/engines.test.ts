@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
+  breakEvenOutput,
+  compareScenarios,
   computeMetrics,
+  gapToBreakEven,
   generateInsights,
   netMargin,
   participationPressure,
@@ -64,5 +67,24 @@ describe("score and insights", () => {
     expect(winning.map((row) => row.trigger)).toEqual(["netValue"]);
     expect(winning[0].tone).toBe("positive");
     expect(winning.some((row) => row.trigger === "overall")).toBe(false);
+  });
+});
+
+describe("break-even and compare", () => {
+  it("break-even output equals cost", () => {
+    expect(breakEvenOutput(12)).toBe(12);
+  });
+
+  it("gap reports underwater when cost exceeds value", () => {
+    expect(gapToBreakEven(7, 10)).toEqual({ ok: true, gap: 3, underwater: true });
+    expect(gapToBreakEven(10, 7)).toEqual({ ok: true, gap: -3, underwater: false });
+  });
+
+  it("compareScenarios reports net delta", () => {
+    const row = compareScenarios(
+      { inputCost: 4, outputValue: 10, participationRate: 0.5 },
+      { inputCost: 8, outputValue: 10, participationRate: 0.5 },
+    );
+    expect(row.netDelta).toBe(4);
   });
 });
