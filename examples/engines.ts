@@ -54,6 +54,46 @@ export function computeMetrics(params: EconomicParameters): EconomicMetrics {
   };
 }
 
+/**
+ * Output value needed for non-negative net margin at a given cost.
+ * Teaching identity: breakEvenOutput === inputCost.
+ */
+export function breakEvenOutput(inputCost: number): number {
+  return inputCost;
+}
+
+/**
+ * How much output value must rise (or cost fall) to reach zero margin.
+ * Positive need means still underwater.
+ */
+export function gapToBreakEven(
+  outputValue: number,
+  inputCost: number
+): { ok: true; gap: number; underwater: boolean } {
+  const gap = inputCost - outputValue;
+  return { ok: true, gap, underwater: gap > 0 };
+}
+
+/** Compare two parameter sets on net and sustainability only. */
+export function compareScenarios(
+  a: EconomicParameters,
+  b: EconomicParameters
+): {
+  a: EconomicMetrics;
+  b: EconomicMetrics;
+  netDelta: number;
+  sustainabilityDelta: number;
+} {
+  const ma = computeMetrics(a);
+  const mb = computeMetrics(b);
+  return {
+    a: ma,
+    b: mb,
+    netDelta: ma.netValue - mb.netValue,
+    sustainabilityDelta: ma.sustainabilityScore - mb.sustainabilityScore,
+  };
+}
+
 /** Generate a small set of actionable insights from metrics */
 export function generateInsights(metrics: EconomicMetrics): Insight[] {
   const insights: Insight[] = [];
