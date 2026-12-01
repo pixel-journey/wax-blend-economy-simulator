@@ -1,6 +1,6 @@
 # API usage for blend economics
 
-`netMargin`, `participationPressure`, and `sustainabilityScore` are local. `participationPressure` is a teaching clamp, not a demand forecast. The functions never see a price oracle.
+`netMargin`, `participationPressure`, `sustainabilityScore`, `breakEvenOutput`, `gapToBreakEven`, and `compareScenarios` are local. `participationPressure` is a teaching clamp, not a demand forecast. The functions never see a price oracle.
 
 ## Where the two inputs can come from
 
@@ -19,7 +19,8 @@ POST https://wax.greymass.com/v1/chain/get_table_rows
 {"json":true,"code":"blend.nefty","scope":"blend.nefty","table":"blends","limit":1}
 ```
 
-Do not call Alcor once per roll outcome. Fetch the ticker when the screen opens, then run `computeMetrics` on the numbers you stored.
+Do not call Alcor once per roll outcome. Fetch the ticker when the screen opens, then run `computeMetrics` / `gapToBreakEven` / `compareScenarios` on the numbers you stored.
+
 ## Shared rules
 
 This file does not send the requests, and it does not change the engines. A custom origin is an `https` URL with no path, query, or password. Walk at most five origins and stop at the first success. Trust a chain host only after `get_info.chain_id` is `1064487b3cd1a897ce03ae5b6a865651747e2e152090f99c1d19d44e01aea5a4`.
