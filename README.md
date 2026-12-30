@@ -4,6 +4,8 @@ Educational **net-margin and sustainability sketch** for blend economy discussio
 
 Inputs (`inputCost`, `outputValue`, `participationRate`) are arguments you already computed. This lab does not call a blend contract, read AtomicAssets, price an NFT, or forecast survival probability.
 
+Participation of `0.85` still earns the healthy bonus. `0.86` does not. `0.25` is not yet the low penalty. A gap of `0` is not underwater. [BAND-EDGE.md](BAND-EDGE.md).
+
 ```bash
 npm install && npm test
 ```
